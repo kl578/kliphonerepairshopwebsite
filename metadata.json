@@ -1,0 +1,6 @@
+{
+  "name": "KL iPhone Repair",
+  "description": "Independent Apple and flagship smartphone repair studio at Plaza Low Yat, Kuala Lumpur. Same-day screen, battery, and micro-soldering repairs with live tracking and transparent MYR pricing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

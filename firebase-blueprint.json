@@ -1,0 +1,246 @@
+{
+  "entities": {
+    "BusinessSettings": {
+      "title": "BusinessSettings",
+      "description": "Editable storefront branding, contact details, hours, social links, and verified statistics.",
+      "type": "object",
+      "properties": {
+        "brandName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "logoUrl": { "type": "string", "maxLength": 500 },
+        "phoneNumber": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "whatsappNumber": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 120 },
+        "address": { "type": "string", "minLength": 5, "maxLength": 240 },
+        "operatingHours": { "type": "string", "minLength": 3, "maxLength": 120 },
+        "instagramUrl": { "type": "string", "maxLength": 200 },
+        "facebookUrl": { "type": "string", "maxLength": 200 },
+        "tiktokUrl": { "type": "string", "maxLength": 200 },
+        "statsYears": { "type": "number" },
+        "statsRepairsCompleted": { "type": "number" },
+        "statsSameDayRate": { "type": "number" },
+        "statsWarrantyMonths": { "type": "number" },
+        "trustIndicators": { "type": "array" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brandName", "phoneNumber", "whatsappNumber", "email", "address", "operatingHours"]
+    },
+    "RepairService": {
+      "title": "RepairService",
+      "description": "Individual mobile repair service definition, process steps, symptoms, and base pricing.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": {
+          "type": "string",
+          "enum": ["display", "power", "logic_board", "biometrics", "camera", "chassis", "audio_buttons", "software"]
+        },
+        "shortDesc": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "fullDesc": { "type": "string", "minLength": 10, "maxLength": 2000 },
+        "symptoms": { "type": "array" },
+        "processSteps": { "type": "array" },
+        "estimatedDuration": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "basePriceMyr": { "type": "number" },
+        "warrantyMonths": { "type": "number" },
+        "hasQualityOptions": { "type": "boolean" },
+        "imageKey": { "type": "string", "maxLength": 60 },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "category", "shortDesc", "fullDesc", "estimatedDuration", "basePriceMyr", "warrantyMonths", "hasQualityOptions", "isActive"]
+    },
+    "DeviceModel": {
+      "title": "DeviceModel",
+      "description": "Supported smartphone model linked to a device brand.",
+      "type": "object",
+      "properties": {
+        "brand": {
+          "type": "string",
+          "enum": ["Apple", "Samsung", "Google Pixel", "Xiaomi", "Oppo", "Vivo", "Huawei", "Other"]
+        },
+        "name": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "series": { "type": "string", "maxLength": 60 },
+        "releaseYear": { "type": "number" },
+        "sortOrder": { "type": "number" },
+        "isActive": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brand", "name", "isActive", "sortOrder"]
+    },
+    "PricingRule": {
+      "title": "PricingRule",
+      "description": "Dynamic price and warranty entry per model, service, and replacement part quality.",
+      "type": "object",
+      "properties": {
+        "brand": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "modelId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "serviceId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "qualityTier": {
+          "type": "string",
+          "enum": ["OEM Original Grade", "Premium OLED / Grade A", "Standard LCD / Economy", "Diagnostic / Service"]
+        },
+        "priceMyr": { "type": "number" },
+        "durationLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "warrantyLabel": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "isAvailable": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["brand", "modelId", "serviceId", "qualityTier", "priceMyr", "durationLabel", "warrantyLabel", "isAvailable"]
+    },
+    "AccessoryItem": {
+      "title": "AccessoryItem",
+      "description": "Curated mobile accessory stocked at Plaza Low Yat.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "description": { "type": "string", "minLength": 5, "maxLength": 400 },
+        "priceMyr": { "type": "number" },
+        "compatibility": { "type": "string", "maxLength": 120 },
+        "inStock": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["name", "category", "description", "priceMyr", "inStock"]
+    },
+    "BlogPost": {
+      "title": "BlogPost",
+      "description": "Technical guide or repair advisory published by KL iPhone Repair.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 2, "maxLength": 100, "pattern": "^[a-z0-9-]+$" },
+        "title": { "type": "string", "minLength": 4, "maxLength": 160 },
+        "excerpt": { "type": "string", "minLength": 10, "maxLength": 400 },
+        "content": { "type": "string", "minLength": 20, "maxLength": 8000 },
+        "category": { "type": "string", "minLength": 2, "maxLength": 50 },
+        "readTime": { "type": "string", "maxLength": 30 },
+        "publishedDate": { "type": "string", "maxLength": 30 },
+        "isPublished": { "type": "boolean" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["slug", "title", "excerpt", "content", "category", "isPublished"]
+    },
+    "RepairBooking": {
+      "title": "RepairBooking",
+      "description": "Private repair appointment record containing customer PII, restricted to admins and owning user.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^[A-Z0-9-]+$" },
+        "customerName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "customerPhone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "customerEmail": { "type": "string", "maxLength": 120 },
+        "customerUid": { "type": "string", "minLength": 2, "maxLength": 128 },
+        "brand": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "modelName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "serviceName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "qualityTier": { "type": "string", "maxLength": 60 },
+        "estimatedPriceMyr": { "type": "number" },
+        "appointmentDate": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "appointmentSlot": { "type": "string", "minLength": 2, "maxLength": 40 },
+        "dropoffMethod": {
+          "type": "string",
+          "enum": ["Walk-In Plaza Low Yat", "Express Courier Pickup", "Mail-In Repair"]
+        },
+        "notes": { "type": "string", "maxLength": 1000 },
+        "status": {
+          "type": "string",
+          "enum": ["Received", "Diagnosing", "Awaiting Parts", "In Repair", "Quality Testing", "Ready for Pickup", "Completed", "Cancelled"]
+        },
+        "technicianNotes": { "type": "string", "maxLength": 1000 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "customerName", "customerPhone", "customerUid", "brand", "modelName", "serviceName", "estimatedPriceMyr", "appointmentDate", "appointmentSlot", "dropoffMethod", "status", "createdAt", "updatedAt"]
+    },
+    "RepairTracker": {
+      "title": "RepairTracker",
+      "description": "PII-free public repair status record queried strictly by exact trackingCode.",
+      "type": "object",
+      "properties": {
+        "trackingCode": { "type": "string", "minLength": 6, "maxLength": 32, "pattern": "^[A-Z0-9-]+$" },
+        "bookingId": { "type": "string", "minLength": 4, "maxLength": 128 },
+        "deviceLabel": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "serviceSummary": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "status": {
+          "type": "string",
+          "enum": ["Received", "Diagnosing", "Awaiting Parts", "In Repair", "Quality Testing", "Ready for Pickup", "Completed", "Cancelled"]
+        },
+        "technicianUpdate": { "type": "string", "maxLength": 400 },
+        "estimatedCompletion": { "type": "string", "maxLength": 80 },
+        "estimatedPriceMyr": { "type": "number" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["trackingCode", "bookingId", "deviceLabel", "serviceSummary", "status", "estimatedPriceMyr", "updatedAt"]
+    },
+    "CustomerInquiry": {
+      "title": "CustomerInquiry",
+      "description": "Trade-in valuation request, corporate B2B SLA request, or general contact inquiry.",
+      "type": "object",
+      "properties": {
+        "type": { "type": "string", "enum": ["trade_in", "corporate", "contact"] },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "phone": { "type": "string", "minLength": 6, "maxLength": 32 },
+        "email": { "type": "string", "maxLength": 120 },
+        "company": { "type": "string", "maxLength": 120 },
+        "subject": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "details": { "type": "string", "minLength": 4, "maxLength": 2000 },
+        "status": { "type": "string", "enum": ["New", "Reviewed", "Quoted", "Closed"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["type", "name", "phone", "subject", "details", "status", "createdAt"]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized staff/administrator record.",
+      "type": "object",
+      "properties": {
+        "email": { "type": "string", "minLength": 5, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["owner", "technician"] },
+        "displayName": { "type": "string", "minLength": 2, "maxLength": 80 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["email", "role", "displayName", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/settings/{settingId}": {
+      "schema": { "$ref": "#/entities/BusinessSettings" },
+      "description": "Storefront business settings document (ID: business)."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/RepairService" },
+      "description": "Catalog of repair services managed by admins."
+    },
+    "/deviceModels/{modelId}": {
+      "schema": { "$ref": "#/entities/DeviceModel" },
+      "description": "Catalog of supported smartphone models."
+    },
+    "/pricingRules/{ruleId}": {
+      "schema": { "$ref": "#/entities/PricingRule" },
+      "description": "Dynamic pricing rules by model, service, and quality tier."
+    },
+    "/accessories/{accessoryId}": {
+      "schema": { "$ref": "#/entities/AccessoryItem" },
+      "description": "Retail accessories inventory."
+    },
+    "/blogPosts/{postId}": {
+      "schema": { "$ref": "#/entities/BlogPost" },
+      "description": "Educational guides and repair articles."
+    },
+    "/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/RepairBooking" },
+      "description": "Private customer repair bookings with PII."
+    },
+    "/repairTrackers/{trackingCode}": {
+      "schema": { "$ref": "#/entities/RepairTracker" },
+      "description": "PII-free repair progress lookup keyed by tracking code."
+    },
+    "/inquiries/{inquiryId}": {
+      "schema": { "$ref": "#/entities/CustomerInquiry" },
+      "description": "Trade-in, corporate B2B, and contact inquiries."
+    },
+    "/admins/{uid}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Authorized administrators for dashboard RBAC."
+    }
+  }
+}
